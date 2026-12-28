@@ -14,7 +14,7 @@
 // limitations under the License.
 
 // Converted from Go source: "yaml.go" in module gopkg.in/yaml.v3@v3.0.1.
-// Modified from the original by conversion to C# with go2cs 1.26.12.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.2.
 
 namespace go.gopkg.@in.yaml.v3;
 
