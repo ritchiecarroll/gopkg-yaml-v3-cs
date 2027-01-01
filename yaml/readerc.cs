@@ -21,7 +21,7 @@
 // SOFTWARE.
 
 // Converted from Go source: "readerc.go" in module gopkg.in/yaml.v3@v3.0.1.
-// Modified from the original by conversion to C# with go2cs 1.26.12.2.
+// Modified from the original by conversion to C# with go2cs 1.26.12.3.
 
 namespace go.gopkg.@in.yaml.v3;
 
@@ -107,7 +107,7 @@ internal static bool yaml_parser_update_buffer(ж<yaml_parser_t> Ꮡparser, nint
         throw panic("read handler must be set");
     }
 
-    if (parser.eof && parser.raw_buffer_pos == len(parser.raw_buffer)) {
+    if (builtin.nonnil(ref parser).eof && parser.raw_buffer_pos == len(parser.raw_buffer)) {
     }
 
     if (parser.unread >= length) {

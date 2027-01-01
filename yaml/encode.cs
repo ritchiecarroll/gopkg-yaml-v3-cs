@@ -14,7 +14,7 @@
 // limitations under the License.
 
 // Converted from Go source: "encode.go" in module gopkg.in/yaml.v3@v3.0.1.
-// Modified from the original by conversion to C# with go2cs 1.26.12.2.
+// Modified from the original by conversion to C# with go2cs 1.26.12.3.
 
 namespace go.gopkg.@in.yaml.v3;
 
@@ -268,7 +268,7 @@ internal static void structv⁔(/*this*/ ж<encoder> Ꮡe, @string tag, reflect.
             if (info.Inline == nil) {
                 value = inʗ1.Field(info.Num);
             } else {
-                value = Ꮡe.Value.fieldByIndex(inʗ1, info.Inline);
+                value = Ꮡe.fieldByIndex(inʗ1, info.Inline);
                 if (!value.IsValid()) {
                     continue;
                 }
@@ -538,7 +538,9 @@ internal static void node⁔(/*this*/ ж<encoder> Ꮡe, ж<Node> Ꮡnode, @strin
         if ((Style)(node.Style & FlowStyle) != 0) {
             style = yaml_FLOW_SEQUENCE_STYLE;
         }
-        e.must(yaml_sequence_start_event_initialize(ref builtin.nonnil(ref e).@event, slice<byte>(node.Anchor), slice<byte>(longTag(tag)), tag == ""u8, style));
+        var evalᴛ1 = slice<byte>(node.Anchor);
+        var evalᴛ2 = longTag(tag);
+        e.must(yaml_sequence_start_event_initialize(ref builtin.nonnil(ref e).@event, evalᴛ1, slice<byte>(evalᴛ2), tag == ""u8, style));
         e.@event.head_comment = slice<byte>(node.HeadComment);
         Ꮡe.emit();
         foreach (var (_, nodeΔ4) in range(node.Content)) {
@@ -555,7 +557,9 @@ internal static void node⁔(/*this*/ ж<encoder> Ꮡe, ж<Node> Ꮡnode, @strin
         if ((Style)(node.Style & FlowStyle) != 0) {
             style = yaml_FLOW_MAPPING_STYLE;
         }
-        yaml_mapping_start_event_initialize(ref builtin.nonnil(ref e).@event, slice<byte>(node.Anchor), slice<byte>(longTag(tag)), tag == ""u8, style);
+        var evalᴛ3 = slice<byte>(node.Anchor);
+        var evalᴛ4 = longTag(tag);
+        yaml_mapping_start_event_initialize(ref builtin.nonnil(ref e).@event, evalᴛ3, slice<byte>(evalᴛ4), tag == ""u8, style);
         e.@event.tail_comment = slice<byte>(tail);
         e.@event.head_comment = slice<byte>(node.HeadComment);
         Ꮡe.emit();
